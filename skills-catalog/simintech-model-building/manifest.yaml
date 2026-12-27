@@ -1,5 +1,5 @@
 name: simintech-model-building
-version: 0.2.0
+version: 0.2.1
 description: Построение и правка модели SimInTech через MCP-инструменты.
 requires:
   # Все MCP-инструменты, упоминаемые в SKILL.md (сверка 28.10.2026): скилл

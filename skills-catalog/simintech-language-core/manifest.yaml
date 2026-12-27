@@ -1,5 +1,5 @@
 name: simintech-language-core
-version: 0.2.0
+version: 0.2.1
 description: Встроенный язык SimInTech — синтаксис, типы, ограничения.
 requires:
   data:
@@ -46,6 +46,7 @@ source_of_truth:
   # Пример-сценарий с численной приёмкой и падающими случаями (MCP-сервер).
   - https://github.com/producedbysavant/simintech-mcp/blob/main/docs/examples/language-contour.md
 related_skills:
+  - simintech-cli
   # Не входит в этот каталог: скилл про экранирование кавычек в .inc
   # существует как самостоятельно установленный, здесь только ссылка.
   - simintech-inc-quoting  # внешний, не в skills-catalog/

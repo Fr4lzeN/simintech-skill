@@ -25,3 +25,5 @@
 # Встроенный diff-драйвер: переносы Markdown-абзацев не выглядят как полный
 # перезапись файла в diff и в интерфейсе pull request.
 *.md    diff=markdown
+
+*.mac text eol=crlf

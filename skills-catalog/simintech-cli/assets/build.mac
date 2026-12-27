@@ -1,0 +1,82 @@
+﻿var stPage, stSource, stIntegral, stChart, stLog, stErrors, stWires: integer;
+
+procedure stFail(stText: string)
+  writeln(stLog, stText);
+  stErrors = stErrors + 1;
+end;
+
+function stBlock(stClass: string, stLabel: string): integer
+  var stObj: integer;
+  stObj = createblock(stPage, stClass);
+  if stObj = 0 then stFail("create " + stLabel);
+  if stObj <> 0 then setprop(stObj, "Name", stLabel);
+  stBlock = stObj;
+end;
+
+procedure stPlace(stObj: integer, stX: integer, stY: integer, stW: integer, stH: integer, stCount: integer)
+  evalobjectprops(stObj);
+  initobject(stObj);
+  move(complex(stX, stY) - getobjpoint(stObj, 1), stObj);
+  setprop(stObj, "Width", stW);
+  setprop(stObj, "Height", stH);
+  storeposition(stObj);
+  findportspositions(stObj);
+  if getblockportcount(stObj) <> stCount then stFail("ports " + getobjname(stObj));
+end;
+
+function stPin(stObj: integer, stSide: integer, stOrdinal: integer): integer
+  var stIndex, stSeen, stId, stFound: integer;
+  stIndex = 0;
+  stSeen = 0;
+  stFound = 0;
+  while stIndex < getblockportcount(stObj) do begin
+    stId = getblockportid(stObj, stIndex);
+    if stId <> 0 then begin
+      if getportside(stId) = stSide then begin
+        stSeen = stSeen + 1;
+        if stSeen = stOrdinal then stFound = stId;
+      end;
+    end;
+    stIndex = stIndex + 1;
+  end;
+  if stFound = 0 then stFail("pin " + getobjname(stObj));
+  stPin = stFound;
+end;
+
+procedure stJoin(stLeft: integer, stRight: integer, stBendX: integer)
+  var stOutPin, stInPin, stLine: integer;
+  stOutPin = stPin(stLeft, 2, 1);
+  stInPin = stPin(stRight, 0, 1);
+  if stErrors = 0 then begin
+    stLine = createwire(stPage, 0, 0, 0, stOutPin, stInPin, 1);
+    if stLine = 0 then stFail("wire");
+    if stLine <> 0 then begin
+      setobjpoint(stLine, 1, complex(stBendX, ycoord(getportpoint(stOutPin))));
+      if getportwireid(stInPin) = 0 then stFail("unconnected");
+      stWires = stWires + 1;
+    end;
+  end;
+end;
+
+stPage = getcurrentprojectid;
+stLog = createfile(extractfilepath(getprojectfilename(stPage)) + "build.txt", -1);
+stErrors = 0;
+stWires = 0;
+writeln(stLog, "started");
+stSource = stBlock("Константа", "Drive");
+stIntegral = stBlock("Интегратор", "State");
+stChart = stBlock("Временной график", "Scope");
+if stErrors = 0 then begin
+  if not setpropformula(stSource, "a", "[2]") then stFail("a");
+  if not setpropformula(stIntegral, "k", "[1]") then stFail("k");
+  if not setpropformula(stIntegral, "x0", "[0]") then stFail("x0");
+  setprop(stChart, "InPortCount", 1);
+  execpropscript(stChart, "InPortCount");
+  stPlace(stSource, 104, 120, 56, 32, 1);
+  stPlace(stIntegral, 280, 120, 48, 40, 2);
+  stPlace(stChart, 456, 120, 80, 48, 1);
+  stJoin(stSource, stIntegral, 192);
+  stJoin(stIntegral, stChart, 368);
+end;
+if (stErrors = 0) and (stWires = 2) then writeln(stLog, "OK blocks=3 wires=2");
+freeobject(stLog);

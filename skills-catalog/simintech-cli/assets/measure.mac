@@ -1,0 +1,28 @@
+﻿var stLog, stScope, stPlot, stEngine: integer;
+var stDir: string;
+stDir = extractfilepath(getprojectfilename(getcurrentprojectid));
+stLog = createfile(stDir + "result.txt", -1);
+writeln(stLog, "t=" + floattostr(time));
+stScope = findobjectbyname("Scope");
+if stScope <> 0 then begin
+  stEngine = getengineofblock(stScope);
+  if stEngine <> 0 then begin
+    stPlot = getgraphicidbyengine(stEngine);
+    if stPlot <> 0 then begin
+      writeln(stLog, "lines=" + inttostr(getgraphiccount(stPlot)));
+      writeln(stLog, "U=" + getpropasstring(stScope, "allU"));
+      if getgraphiccount(stPlot) > 0 then begin
+        setgraphicheader(stPlot, "Integral");
+        setgraphicxcaption(stPlot, "t, s");
+        setgraphicycaption(stPlot, 0, "x");
+        setgraphiclegend(stPlot, 1);
+        setgraphicname(stPlot, 0, "x(t)");
+        setgraphiclinewidth(stPlot, 0, 2);
+        setgraphicxauto(stPlot, 1);
+        setgraphicyauto(stPlot, 0, 1);
+        savegraphicscreenshot(stPlot, 2, stDir + "scope.png");
+      end;
+    end;
+  end;
+end;
+freeobject(stLog);

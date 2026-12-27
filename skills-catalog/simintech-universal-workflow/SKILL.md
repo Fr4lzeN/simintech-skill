@@ -5,6 +5,9 @@ description: "Use when starting any SimInTech MCP task: build a source map first
 
 # Универсальный порядок работы с SimInTech MCP
 
+**Windows CLI.** Если доступен только mmain.exe или запрошен запуск /projmacros, начните со сборки и запуска на копии. MCP для этого пути не требуется.
+См. [simintech-cli](../simintech-cli/SKILL.md) и [инструкцию](../simintech-cli/references/windows.md).
+
 ## Когда применять
 
 - в начале любой задачи с SimInTech MCP;

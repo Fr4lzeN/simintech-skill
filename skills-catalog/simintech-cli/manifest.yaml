@@ -1,0 +1,21 @@
+name: simintech-cli
+version: 0.1.0
+description: "Сборка, разводка и проверка SimInTech на Windows через mmain.exe и /projmacros."
+requires:
+  mcp_tools: []
+source_of_truth:
+  - https://github.com/Fr4lzeN/simintech-skill/blob/main/skills-catalog/simintech-cli/assets/build.mac
+  - https://github.com/Fr4lzeN/simintech-skill/blob/main/skills-catalog/simintech-cli/assets/measure.mac
+  - https://github.com/Fr4lzeN/simintech-skill/blob/main/skills-catalog/simintech-cli/scripts/check_layout.py
+related_skills:
+  - simintech-language-core
+  - simintech-model-building
+  - simintech-simulation
+verified: true
+verified_note: >
+  На Windows x64 в SimInTech 2.26.12.25 в интерактивном сеансе два вызова
+  mmain.exe дали XPRT с 3 блоками и 2 линиями, PNG и U=3.99999999999978
+  при t=2. Начальное значение 0, вход 2, RK4, шаг 0.001 с.
+  Проверка разводки на двух дополнительных XPRT охватила 9 листов,
+  234 блока и 279 линий. Она ограничена поддерживаемыми типами и геометрией.
+  Совместимость с другими сборками и запуск без рабочего стола не подтверждены.

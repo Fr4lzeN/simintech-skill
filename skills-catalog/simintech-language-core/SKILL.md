@@ -5,6 +5,9 @@ description: Use when writing SimInTech built-in language code (the "Язык п
 
 # Встроенный язык SimInTech
 
+**Windows CLI.** При ошибке getportinfo начните с проверенного перебора портов в stPin. Внешний .mac имеет собственный порядок исполнения.
+См. [simintech-cli](../simintech-cli/SKILL.md) и [инструкцию](../simintech-cli/references/windows.md).
+
 Справочник целиком: `https://github.com/producedbysavant/simintech-code/blob/main/` (`language/`, `blocks/`,
 `patterns/`, `tutorials/`). Здесь — то, что чаще всего ломает работу агента.
 

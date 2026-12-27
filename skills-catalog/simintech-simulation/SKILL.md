@@ -5,6 +5,9 @@ description: Use when running a SimInTech model and getting its results — crea
 
 # Запуск расчёта и получение результата
 
+**Windows CLI.** Для /run через mmain.exe проверьте конечный срез, сетку времени и PNG в том же запуске.
+См. [simintech-cli](../simintech-cli/SKILL.md) и [инструкцию](../simintech-cli/references/results.md).
+
 Проект для расчёта создаётся из шаблона, время расчёта задаёт `end_time` —
 это описано в скилле `simintech-model-building`. Здесь — про сам расчёт.
 

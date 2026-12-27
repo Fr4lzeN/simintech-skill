@@ -5,6 +5,9 @@ description: Use when building or editing a SimInTech model through the MCP serv
 
 # Построение модели SimInTech
 
+**Windows CLI.** Для встроенного языка смотрите порядок создания именованных портов, ответвлений и проверки геометрии XPRT.
+См. [simintech-cli](../simintech-cli/SKILL.md) и [инструкцию](../simintech-cli/references/wiring.md).
+
 ## Поверхность MCP v2
 
 Видимое ядро: `doctor`, `create_project`, `open_project`, `build_model`,
