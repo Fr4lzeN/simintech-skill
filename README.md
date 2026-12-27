@@ -1,7 +1,10 @@
 # Каталог скиллов SimInTech
 
 Для сборки и запуска через Windows CLI откройте [simintech-cli](https://github.com/Fr4lzeN/simintech-skill/blob/main/skills-catalog/simintech-cli/SKILL.md).
-Там есть макросы для контрольного проекта, проверка геометрии и выгрузка графика.
+[Команды build, run, check и layout](https://github.com/Fr4lzeN/simintech-skill/blob/main/skills-catalog/simintech-cli/references/runner.md)
+собирают схему, проверяют геометрию, выгружают график и сверяют результат.
+[Сравнение с исходным каталогом](https://github.com/Fr4lzeN/simintech-skill/blob/main/evals/README.md)
+охватывает все восемь навыков.
 Для работы через MCP-сервер или библиотеку simintech-api выберите профильный навык ниже.
 
 Скиллы дополняют MCP-инструменты: инструменты дают **возможности** (создать
